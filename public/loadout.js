@@ -25,7 +25,7 @@ function get(){return {...saved}}
 function weapon(slot){const id=slot==='secondary'?saved.secondary:saved.primary;return (slot==='secondary'?secondary:primary).find(w=>w.id===id)||primary[0]}
 function utility(slot){return utilities.find(u=>u.id===saved[slot])||utilities[0]}
 function updateHud(){const u1=utility('utility1'),u2=utility('utility2'),h=$('utilityHud');if(h)h.textContent=u1.name+' · '+u2.name}
-function init(){fill('primary',primary);fill('secondary',secondary);fillUtility('utility1');fillUtility('utility2');valid('primary','primary');valid('secondary','secondary');valid('utility1','utility1');valid('utility2','utility2');['primary','secondary','utility1','utility2'].forEach(id=>$(id).addEventListener('change',()=>{saved=read();updateHud()}));$('saveLoadout').addEventListener('click',save);updateHud()}
+function init(){fill('primary',primary);fill('secondary',secondary);fillUtility('utility1');fillUtility('utility2');valid('primary','primary');valid('secondary','secondary');valid('utility1','utility1');valid('utility2','utility2');saved=read();['primary','secondary','utility1','utility2'].forEach(id=>$(id).addEventListener('change',()=>{saved=read();updateHud()}));updateHud()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.BO2Loadout={primary,secondary,utilities,get,save,weapon,utility,updateHud,defaults};
 })();
